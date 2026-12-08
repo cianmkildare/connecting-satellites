@@ -36,7 +36,7 @@ def place_satellite():
     start_time = time()
 
 def draw():
-    global total_time,satellites
+    global total_time
     screen.blit("backround",(0,0))
     number = 1
     for i in satellites:
