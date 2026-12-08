@@ -1,3 +1,12 @@
+
+
+
+
+
+
+
+
+
 import pgzrun
 from random import randint
 from time import time
@@ -34,6 +43,33 @@ def draw():
         screen.draw.text(str(number),(i.pos[0]+20,i.pos[1]+20))
         i.draw()
         number = number + 1
+
+    for line in lines:
+        screen.draw.line(line[0],line[1],(255,255,255))
+    if next_satellite < number_of_satellites:
+        total_time = time()-start_time
+        screen.draw.text(str(round(total_time,2)),(400,400),fontsize = 20)
+    else:
+        screen.draw.text(str(round(total_time,2)),(400,400),fontsize = 20)
+
+
+
+def on_mouse_down(pos):
+    global next_satellite,lines
+    if next_satellite < 10:
+        if satellites [next_satellite].collidepoint(pos):
+            if next_satellite:
+                lines.append((satellites[next_satellite-1].pos,satellites[next_satellite].pos))
+            next_satellite = next_satellite + 1
+        else:
+            lines = []
+            next_satellite = 0
+        
+
+            
+    
+
+
 
 
 
